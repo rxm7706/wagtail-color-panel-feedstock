@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: wagtail-color-panel
+  version: "2.0.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: f9acdecad7e0365ab3b0c7e03eca167e01945a86541269d7bb3b4e3b56e59b78
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - uv-build >=0.13.6,<0.14
+    - setuptools-scm
+    - pytest-runner
+    - pip
+    - setuptools
+  run:
+    - python-dotenv
+    - django
+    - python >=${{ python_min }}
+    - wagtail >=7.4
+
+tests:
+  - python:
+      imports:
+        - wagtail_color_panel
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: A package that adds new panels for selecting colors, works both on regular page fields and stream field.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/marteinn/wagtail-color-panel
+
+extra:
+  recipe-maintainers:
+    - rxm7706
